@@ -1,38 +1,44 @@
-# sis5-task-manager
+# Task Manager (SIS 5, JS Framework Vue)
 
-This template should help get you started developing with Vue 3 in Vite.
+Task management application built with Vue 3, Pinia and Ant Design Vue.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Create, edit, delete tasks (title, description, priority, due date)
+- Mark tasks as done, clear completed tasks
+- Search and filters (status, priority)
+- Statistics (total, active, completed) and progress bar
+- Form validation, delete confirmation, empty states
+- Tasks are saved in `localStorage`
 
-## Recommended Browser Setup
+## Requirements coverage
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **State management with Pinia**: all state and logic live in `src/stores/tasks.js` (state, getters, actions)
+- **Ant Design Vue**: modal, form, list, tags, statistics, progress, popconfirm, date picker, config provider (custom pink theme)
+- **Composables**: components use composables instead of inline logic
+  - `useLocalStorage`: reactive value synced with localStorage
+  - `useTaskFilters`: search and filters over the store
+  - `useTaskForm`: create/edit form state and actions
+- **Vue 3**: Composition API, `<script setup>`
 
-## Customize configuration
+## Project structure
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
+```
+src/
+  composables/  useLocalStorage, useTaskFilters, useTaskForm
+  stores/       tasks (Pinia)
+  components/   TaskStats, TaskFilters, TaskItem, TaskFormModal
+  views/        TasksView
+  router/       routes
 ```
 
-### Compile and Hot-Reload for Development
+## Run locally
 
-```sh
+```bash
+git clone https://github.com/erkebulanw/sis5-task-manager.git
+cd sis5-task-manager
+npm install
 npm run dev
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+Open http://localhost:5173
